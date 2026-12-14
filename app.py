@@ -18,7 +18,12 @@ def dang_ky(ma_lop, ma_sv):
 
 
 def xem_lop():
-    pass
+    tong_hoc_phi = 0
+    for item in lop:
+        so_luong = len(item["ds_sv"])
+        print(f"{item['ma']} - {item['ten']}: {so_luong}/{item['si_so']}")
+        tong_hoc_phi += so_luong * HOC_PHI
+    return tong_hoc_phi
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
@@ -32,4 +37,6 @@ if __name__ == "__main__":
     assert dang_ky("L01", "SV02") is True
     assert dang_ky("L01", "SV03") is False  # Đủ sĩ số (2)
     assert dang_ky("L99", "SV01") is False  # Lớp không tồn tại
-    print("Test dang_ky thanh cong!")
+    tong = xem_lop()
+    assert tong == 2 * HOC_PHI
+    print("Tong hoc phi thu duoc:", tong)
