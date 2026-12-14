@@ -37,4 +37,6 @@ if __name__ == "__main__":
     assert dang_ky("L01", "SV02") is True
     assert dang_ky("L01", "SV03") is False  # Đủ sĩ số (2)
     assert dang_ky("L99", "SV01") is False  # Lớp không tồn tại
-    print("Test dang_ky thanh cong!")
+    tong = xem_lop()
+    assert tong == 2 * HOC_PHI
+    print("Tong hoc phi thu duoc:", tong)
