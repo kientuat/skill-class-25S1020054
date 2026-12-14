@@ -8,7 +8,13 @@ lop = [
 
 
 def dang_ky(ma_lop, ma_sv):
-    pass
+    for item in lop:
+        if item["ma"] == ma_lop:
+            if len(item["ds_sv"]) >= item["si_so"] or ma_sv in item["ds_sv"]:
+                return False
+            item["ds_sv"].append(ma_sv)
+            return True
+    return False
 
 
 def xem_lop():
@@ -21,3 +27,9 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
 
 if __name__ == "__main__":
     print("Đăng ký lớp kỹ năng")
+    assert dang_ky("L01", "SV01") is True
+    assert dang_ky("L01", "SV01") is False  # Trùng sinh viên
+    assert dang_ky("L01", "SV02") is True
+    assert dang_ky("L01", "SV03") is False  # Đủ sĩ số (2)
+    assert dang_ky("L99", "SV01") is False  # Lớp không tồn tại
+    print("Test dang_ky thanh cong!")
