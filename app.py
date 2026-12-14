@@ -64,4 +64,4 @@ if __name__ == "__main__":
     assert chuyen_lop("SV04", "L03", "L99") is False  # Lớp mới không tồn tại
     assert "SV04" in lop[2]["ds_sv"]
 
-    print("Tong hoc phi cuoi cung:", xem_lop())tong = xem_lop()
+    print("Tong hoc phi cuoi cung:", xem_lop())
